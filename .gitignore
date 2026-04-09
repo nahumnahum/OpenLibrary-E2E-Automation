@@ -1,0 +1,35 @@
+# --- Python & Environment ---
+.venv/
+env/
+venv/
+bin/
+lib/
+# מונע העלאה של קבצים מקומפלים של פייתון
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Pytest & Testing ---
+# מטמון של Pytest
+.pytest_cache/
+.pytest.log
+# דוחות בדיקה זמניים
+results.xml
+report.html
+
+# --- Project Specific Artifacts ---
+# כאן אנחנו מתעלמים מצילומי המסך שהטסט מייצר
+screenshots/
+# כאן אנחנו מתעלמים מדוח הביצועים המקומי (כי הוא מתעדכן בכל הרצה)
+performance_report.txt
+
+# --- IDE Settings ---
+# הגדרות אישיות של עורך הקוד (VS Code / PyCharm)
+.vscode/
+.idea/
+.project
+.settings/
+
+# --- OS Specific ---
+.DS_Store
+Thumbs.db
