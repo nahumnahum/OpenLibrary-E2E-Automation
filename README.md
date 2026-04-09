@@ -1,4 +1,4 @@
-OpenLibrary E2E Automation Project
+OpenLibrary_E2E_Automation Project
 
 This project is an Automated End-to-End (E2E) testing framework for the [קישור חשוד הוסר] website. It uses Python, Pytest, and Playwright with the Page Object Model (POM) design pattern.
 

@@ -1,3 +1,5 @@
+import json
+import os
 import time
 from playwright.async_api import Page
 
@@ -6,13 +8,9 @@ class BasePage:
         self.page = page
 
     async def measure_performance(self, url: str, threshold_ms: int) -> dict:
-        """מדידת ביצועי טעינת עמוד והדפסה לטרמינל ולדו"ח"""
-        start_time = time.time()
-        
-        # ניווט והמתנה לטעינה בסיסית
+        """מדידת ביצועים והפקת דוח JSON"""
         await self.page.goto(url, wait_until="domcontentloaded")
         
-        # שליפת מדדי ביצועים פנימיים מהדפדפן
         metrics = await self.page.evaluate("""() => {
             const t = window.performance.timing;
             return {
@@ -21,20 +19,20 @@ class BasePage:
             };
         }""")
 
-        # חישוב זמן טעינה כולל "חי" למקרה שהמדדים מהדפדפן עוד לא התעדכנו
-        actual_duration_ms = metrics['load_time_ms']
+        # הדפסה לטרמינל
+        print(f"\n[Performance] {url}: {metrics['load_time_ms']}ms")
+
+        # שמירה כ-JSON
+        report_data = {
+            "url": url,
+            "metrics": metrics,
+            "threshold_ms": threshold_ms,
+            "passed": metrics['load_time_ms'] <= threshold_ms,
+            "timestamp": time.time()
+        }
         
-        # הדפסה לטרמינל (כדי שתוכל לראות את זה ב-pytest -s)
-        print(f"\n[Performance] URL: {url}")
-        print(f"  - Load Time: {actual_duration_ms}ms (Threshold: {threshold_ms}ms)")
-        print(f"  - DOM Content Loaded: {metrics['dom_content_loaded_ms']}ms")
-
-        # בדיקת עמידה בסף והדפסת אזהרה
-        if actual_duration_ms > threshold_ms:
-            print(f"  ⚠️  Warning: Load time exceeded threshold by {actual_duration_ms - threshold_ms}ms!")
-
-        # יצירת דו"ח ביצועים בקובץ טקסט (הדו"ח למשתמש שדיברנו עליו)
-        with open("performance_report.txt", "a", encoding="utf-8") as f:
-            f.write(f"URL: {url} | Load: {actual_duration_ms}ms | Threshold: {threshold_ms}ms | Status: {'FAIL' if actual_duration_ms > threshold_ms else 'PASS'}\n")
+        # כתיבה לקובץ performance_report.json
+        with open("performance_report.json", "w", encoding="utf-8") as f:
+            json.dump(report_data, f, indent=4)
 
         return metrics

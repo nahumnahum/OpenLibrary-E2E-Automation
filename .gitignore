@@ -20,8 +20,6 @@ report.html
 # --- Project Specific Artifacts ---
 # כאן אנחנו מתעלמים מצילומי המסך שהטסט מייצר
 screenshots/
-# כאן אנחנו מתעלמים מדוח הביצועים המקומי (כי הוא מתעדכן בכל הרצה)
-performance_report.txt
 
 # --- IDE Settings ---
 # הגדרות אישיות של עורך הקוד (VS Code / PyCharm)
